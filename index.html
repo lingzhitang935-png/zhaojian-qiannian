@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>照见千年 · 云冈石窟第一人称3D探险</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-CP2y6ZMG.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-T9nUWJWP.css">
+</head>
+<body>
+  <canvas id="world-canvas"></canvas>
+
+  <!-- 3D Fly-Through Shanxi Northern Wei Calligraphy Title over the Ancient Gate -->
+  <div id="gate-title-stage" class="gate-title-stage">
+    <div id="gate-overlay" class="gate-overlay">
+      <div class="gate-eyebrow">
+        <span class="eyebrow-line"></span>
+        <span>北魏 · 大同武周山 · 公元四六〇年</span>
+        <span class="eyebrow-line"></span>
+      </div>
+      <div class="gate-title-wrap">
+        <h1 class="gate-title" data-text="照見千年">照見千年</h1>
+        <span class="gate-seal" aria-hidden="true">云冈</span>
+      </div>
+      <p class="gate-hint">晋北雄风 · 一束微光照见北魏石刻</p>
+      <button class="gate-tap-badge" type="button">向下滚动 · 叩门入窟</button>
+    </div>
+  </div>
+
+  <!-- Minimalist Museum HUD -->
+  <div id="hud" class="hud">
+    <div class="hud-top">
+      <div class="hud-actions">
+        <button id="btn-ancient" aria-pressed="false" class="hud-btn ancient-btn" title="切换北魏彩绘复原光束 (长按鼠标左键或按 R)">
+          <span class="btn-dot"></span>今光 · 原石
+        </button>
+        <div class="discovery-badge">
+          <span id="disc-count">0</span> / <span id="disc-total">12</span>
+        </div>
+        <button id="btn-sound" aria-pressed="true" class="hud-btn active" title="氛围音效开关 (M)">音效 开</button>
+      </div>
+    </div>
+
+    <div id="hotspots-layer" class="hotspots-layer"></div>
+
+    <div id="caption-block" class="caption-block">
+      <div class="caption-meta">
+        <span id="scene-index" class="scene-index">01 / 08</span>
+        <span class="meta-sep">·</span>
+        <span id="scene-cave" class="scene-cave">第 20 窟</span>
+        <span class="meta-sep">·</span>
+        <span id="scene-era" class="scene-era">北魏和平初年 · 460年</span>
+      </div>
+      <h2 id="scene-title" class="scene-title">露天大佛</h2>
+      <p id="scene-desc" class="scene-desc">通高十三点七米，宽肩丰颐，笑意跨越一千五百年风霜。</p>
+      <aside id="hotspot-card" class="hotspot-card">
+        <div id="hotspot-name" class="hotspot-name"></div>
+        <div id="hotspot-note" class="hotspot-note"></div>
+      </aside>
+    </div>
+
+    <div class="scroll-rail" id="scroll-rail">
+      <div class="rail-track">
+        <div class="rail-fill" id="rail-fill"></div>
+      </div>
+      <div class="rail-ticks" id="rail-ticks"></div>
+    </div>
+
+  </div>
+
+  <!-- Finale Screen (Appears after walking out of the cave into daylight!) -->
+  <div id="finale" class="finale">
+    <div class="finale-inner">
+      <div class="finale-header">
+        <div class="finale-eyebrow">走出幽窟 · 重见天光 · 公元 460 — 524</div>
+        <h2 class="finale-title">照見千年 · 云冈寻光图鉴</h2>
+        <p id="finale-summary" class="finale-summary">你以微光照见了 0 / 12 处北魏石刻细部（点击洞窟可重返探索）</p>
+      </div>
+
+      <div id="finale-grid" class="finale-grid"></div>
+
+      <div class="finale-footer">
+        <div class="finale-seal">
+          <span>云冈</span>
+          <span>寻光</span>
+        </div>
+        <div class="finale-btns">
+          <button id="btn-poster" class="finale-btn primary">保存朱印纪念海报</button>
+          <button id="btn-restart" class="finale-btn">重回千年石门</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cursor-ring" class="cursor-ring"></div>
+
+</body>
+</html>
